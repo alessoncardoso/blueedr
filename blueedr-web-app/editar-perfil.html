@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+	<head>
+    <title>Cadastro de postagens</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Alesson Cardoso">
+    <meta name="description" content="Blueedr sistema de mensagens">
+    <meta name="keywords" content="free fire, amigos, post">
+    <link rel="shortcut icon" type="image/x-ico" href="logo/Logo-blueedr (8).png">
+    <!--Bootstrap Icon CSS Externo-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    <!--Bootstrap CSS Interno-->
+    <link href="bootstrap-5.1.3-dist/css/bootstrap.min.css" rel="stylesheet">
+    <!--JS Externo-->
+    <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
+    <!--Bootstrap JS Interno-->
+    <script src="bootstrap-5.1.3-dist/js/bootstrap.bundle.min.js"></script>
+    <!--CSS & JS-->
+    <link href="css/forms.css" rel="stylesheet">
+    <script src="js/script.js"></script>
+	</head>
+	<body>
+	  <div class="forms">
+	    <form class="form-control needs-validation" id="editarPerfil" >
+	       <div class="text-center">
+          <img class="rounded-circle mt-2 mb-2" src="logo/Logo-blueedr.png" alt="" width="75" height="75">
+          <h3 class="">Editar perfil</h3>
+        </div>
+        
+        <!--div class="form-group mb-3">
+          <select id="selectCategoria" class="form-control" required>
+             <option value="">(Selecione uma Categoria)</option>
+          </select>
+      </div-->
+
+      <div class="form-group mb-3">
+            <!--label for="exampleFormControlFile1">Example file input</label-->
+            <img src="" class="w-100" id="imgFile">
+            <input type="file" class="form-control-file" id="inputFile" name="file">
+        </div>
+             
+        <div class="form-floating mb-3">
+          <input type="text" class="form-control" id="descricao" name="descricao" placeholder="Descrição" required>
+          <label for="descricao">Descrição</label>
+          <div class="invalid-feedback">
+            Forneça um nome válido. 
+          </div>
+        </div>
+
+        <div class="text-center">
+          <button class="w-100 btn btn-primary border-0 btn-cadastrar mt-3 mb-3" type="submit">Editar</button>
+        
+        <p class="mt-4 mb-3 text-muted" style="text-align: center;">&copy; Blueedr – 2022</p>
+      </form>
+	  </div>
+
+    <!--SCRIPT AQUI-->
+    
+    <script>
+
+        function salvarElementos( postagem_id ) {
+            var categoria_id = parseInt(selectCategoria.value);
+            var informacao = imgFile.src;
+
+            //var elemento = ({"postagem_id": id_postagem, "informacao": informacao, "id_categoria": categoria_id});
+            var elemento = ({"postagem": {id:postagem_id}, "informacao": informacao, "categoria": {id:categoria_id}});
+            console.log( elemento );
+
+            $.ajax({
+            contentType: "application/json; charset=utf-8",
+            url: 'http://localhost:8080/blueedr-web-api/elementos-da-postagem',
+            type: 'POST',		
+            data: JSON.stringify(elemento),
+            error: function(result) {
+                console.log(result);
+                alert(result.responseText);
+            },
+            
+                success: function(result) {
+                console.log(result);
+                alert("Elemento publicado com sucesso! " + result);
+
+                }
+            
+            });
+        }
+
+
+            //Tela de Postagem
+            $("#publicarPost").submit(function(event) {
+                
+                //alert("Entrou");
+                
+                //Evita que o formulário faça seu envio normal
+                event.preventDefault();
+                
+                //Obtém alguns valores dos elementos da página:
+                var $form = $( this ),
+                descricao = $form.find("input[name='descricao']").val();
+                //file = $form.find("input[name='file']").val();
+                arquivo = imgFile.src;
+                
+            
+                //var posting = ({"descricao": descricao, "arquivo": arquivo, "id_usuario": usuarioLogado.id});
+                //var posting = ({"descricao": descricao, "usuario_id": usuarioLogado.id});
+                var posting = ({"descricao": descricao, "usuario": {id: usuarioLogado.id} });
+                console.log( posting );
+                
+                
+                // Envia os dados usando post  
+                $.ajax({
+                contentType: "application/json; charset=utf-8",
+                url: 'http://localhost:8080/blueedr-web-api/postagens',
+                type: 'POST',		
+                data: JSON.stringify(posting),
+                error: function(result) {
+                console.log(result);
+                alert(result.responseText);
+                },
+                
+                success: function(result) {
+                    console.log(result);
+                    alert("Foto atualizada com sucesso! " + result);
+                    salvarElementos( result );
+
+                }
+                
+            });
+                
+    })
+
+
+    inputFile.onchange = (event) => {
+        const file = event.srcElement.files[0];
+        const reader = new FileReader();
+
+        reader.onload = (e) => {
+        //console.log(btoa(reader.result));
+        //imgFile.src = "base64('" + reader.result + "')";
+        imgFile.src = e.target.result;
+        };
+        reader.onerror = () => {
+        console.log("error");
+        };
+
+        //reader.readAsBinaryString(file);
+        reader.readAsDataURL(file);
+    };
+
+    $(() => {
+        $.get(
+        'http://localhost:8080/blueedr-web-api/categorias',
+        function (result) {
+            console.log(result);
+
+            for (var i=0; i < result.length; i++) {
+            $("#selectCategoria").append( "<option value='" + result[i].id + "'>" + result[i].nome + "</option>" );
+            }
+        }
+        );
+    });
+
+    </script>
+		  
+	</body>
+</html>

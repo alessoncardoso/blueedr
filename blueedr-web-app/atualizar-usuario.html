@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+	<head>
+		<title>Atualizar cadastro de usuários</title>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Alesson Cardoso">
+    <meta name="description" content="Blueedr sistema de mensagens">
+    <meta name="keywords" content="free fire, amigos, post">
+    <link rel="shortcut icon" type="image/x-ico" href="logo/Logo-blueedr (8).png">
+   	<!--Bootstrap Icon CSS Externo-->
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+		<!--Bootstrap CSS Interno-->
+		<link href="bootstrap-5.1.3-dist/css/bootstrap.min.css" rel="stylesheet">
+		<!--JS Externo-->
+		<script src="https://code.jquery.com/jquery-3.6.0.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+		<!--Bootstrap JS Interno-->
+		<script src="bootstrap-5.1.3-dist/js/bootstrap.bundle.min.js"></script>
+		<!--CSS & JS-->
+    <link href="css/forms.css" rel="stylesheet">
+    <script src="js/senhas.js"></script>
+	</head>
+	<body>
+	  <div class="forms shadow">
+	    <form class="form-control needs-validation" id="cadastroUser" novalidate>
+        <div class="text-center">
+          <img class="rounded-circle mt-2 mb-2" src="logo/Logo-blueedr.png" alt="" width="75" height="75">
+          <h3 class="">Atualizar usuário</h3>
+        </div>
+
+        <div class="form-floating mb-3 d-none" id="div-id">
+          <input type="text" class="form-control" id="id" name="id" placeholder="Nome completo" required>
+          <label for="id">Id</label>
+          <div class="invalid-feedback">
+            Forneça um id válido. 
+          </div>
+        </div>
+        
+        <div class="form-floating mb-3">
+          <input type="text" class="form-control" id="nome" name="nome" placeholder="Nome completo" required>
+          <label for="nome">Nome</label>
+          <div class="invalid-feedback">
+            Forneça um nome válido. 
+          </div>
+        </div>
+
+        <div class="form-floating mb-3">
+          <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com" required> 
+          <label for="email">E-mail</label>
+          <div class="invalid-feedback">
+            Forneça um e-mail válido. 
+          </div>
+        </div> 
+
+        <div class="form-floating mb-3">
+          <input type="password" class="form-control" id="senha" name="senha" onchange="validatePassword()" placeholder="Password" required>
+          <label for="senha">Senha</label>
+          <div class="invalid-feedback">
+            Forneça uma senha válida e com pelo menos 8 caracteres.
+          </div>
+        </div>
+
+        <div class="form-floating mb-3">
+          <input type="password" class="form-control" id="confSenha" name="confSenha" onkeyup="validatePassword()" placeholder="Password" required>
+          <label for="confSenha">Confirme senha</label>
+           <div class="invalid-feedback">
+            Forneça a mesma senha.
+          </div>
+        </div>
+      
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" onclick="mostrarOcultarSenha()" id="inlineFormCheck">
+          <label class="form-check-label" for="inlineFormCheck">
+            Mostrar senha
+          </label>
+        </div>
+        
+        
+        <div class="text-center">
+          <button class="w-100 btn btn-primary border-0 btn-cadastrar mt-3 mb-3" type="submit">Atualizar</button>
+        
+        </div>
+        
+        <p class="mt-4 mb-3 text-muted" style="text-align: center;">&copy; Blueedr – 2022</p>
+      </form>
+	  </div>
+	 
+	 <!--SCRIPT AQUI-->
+   <script src="js/atualizars.js"></script>
+   
+  </script-->
+	</body>
+</html>

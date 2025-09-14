@@ -1,0 +1,65 @@
+html,
+body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    align-items: center;
+}
+
+.forms {
+    width: 100%;
+    max-width: 400px;
+    margin: auto;
+}
+
+.form-control {
+    border: 1px solid #87CEFA;
+}
+
+.forms .form-floating:focus-within {
+    z-index: 2;
+}
+
+.forms label, h3 {
+    color: #40A7FF;
+}
+
+.forms input.form-control[type="text"] {
+    border: none;
+    border-bottom: 2px solid #40A7FF;
+    border-radius: 0;
+}
+
+.forms input.form-control[type="text"]:focus:not([readonly]) {
+    border: none;
+    box-shadow: 0 4px 0 0 #87CEFA;
+}
+
+.forms input.form-control[type="email"] {
+    border: none;
+    border-bottom: 2px solid #40A7FF;
+    border-radius: 0;
+}
+
+.forms input.form-control[type="email"]:focus:not([readonly]) {
+    border: none;
+    box-shadow: 0 4px 0 0 #87CEFA;
+}
+
+.forms input.form-control[type="password"] {
+    border: none;
+    border-bottom: 2px solid #40A7FF;
+    border-radius: 0;
+}
+
+.forms input.form-control[type="password"]:focus:not([readonly]) {
+    border: none;
+    box-shadow: 0 4px 0 0 #87CEFA;
+}
+
+.btn-facebook, .btn-google, .btn-cadastrar {
+    border-radius: 30px;
+    box-shadow: none!important;
+}

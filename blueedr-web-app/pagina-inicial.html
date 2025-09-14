@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+	<head>
+		<title>Blueedr - Página inicial</title>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+		<meta name="description" content="">
+		<meta name="keywords" content="free fire, amigos, post">
+		<meta name="author" content="">
+		<link rel="icon" href="logo/Logo-blueedr (8).png">
+		<!--Bootstrap-->
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+		<link href="bootstrap-5.1.3-dist/css/bootstrap.min.css" rel="stylesheet">
+		<script src="https://code.jquery.com/jquery-3.6.0.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+		<script src="bootstrap-5.1.3-dist/js/bootstrap.bundle.min.js"></script>
+		<!--CSS & JS-->
+   		<link href="css/style.css" rel="stylesheet">
+		<script src="js/script.js"></script>
+	</head>
+	<body>
+		<!--LAYOUT DESK-->
+		<div class="page" id="Home">	
+			<header class="d-none d-md-block fixed-top bg-white border-bottom">
+				<nav class="navbar navbar-expand navbar-nav flex-row ml-md-auto" style="height: 4rem;">
+					<div class="container-fluid">
+						<ul class="navbar-nav d-flex justify-content-between">
+							<li class="nav-item">
+								<a href="/" class="d-block pt-2" title="Blueedr">
+									<img src="logo/Logo-blueedr.png" class="rounded-circle" alt="Logo Blueedr" width="60" height="60">
+								</a>
+							</li>
+							<li class="nav-item" onclick="openPage('Home')">
+								<a href="#" class="nav-link p-3" title="Home">
+									<span class="fs-3" aria-label="Home">
+										<i class="bi bi-house"></i>
+									</span>
+								</a>
+							</li>
+							<li class="nav-item" onclick="openPage('Chat')">
+								<a href="#" class="nav-link p-3" title="Chat">
+									<span class="fs-3" aria-label="Chat">
+										<i class="bi bi-chat"></i>
+									</span>
+								</a>
+							</li>
+							<li class="nav-item" onclick="openPage('Friend')">
+								<a href="#" class="nav-link p-3" title="Amigos">
+									<span class="fs-3" aria-label="Amigos">
+										<i class="bi bi-people"></i>
+									</span>
+								</a>
+							</li>
+							<li class="nav-item">
+								<a href="cadastrar-postagem.html" class="nav-link p-3" title="Postar">
+									<span class="fs-3" aria-label="Postar">
+										<i class="bi bi-plus-circle"></i>
+									</span>
+								</a>
+							</li>
+							<li class="nav-item" onclick="openPage('Notification')">
+								<a href="#" class="nav-link p-3" title="Notificações">
+									<span class="fs-3" aria-label="Notificações">
+										<i class="bi bi-bell"></i>
+									</span>
+									<span class="position-absolute top-20 start-70 transalate-middle p-1 bg-danger border border-primary rounded-circle"></span>
+								</a>
+							</li>
+							<li class="nav-item" onclick="openPage('Config')">
+								<a href="#" class="nav-link p-3" title="Configurações">
+									<span class="fs-3" aria-label="Configurações">
+										<i class="bi bi-gear"></i>
+									</span>
+								</a>
+							</li>
+						</ul>
+						<form class="form-inline md-form form-sm" style="width: 30%;">
+							<div class="input-group">
+								<input class="form-control form-control-sm mr-3 w-75" type="text" placeholder="Buscar" aria-label="Buscar">
+								<button calss="input-group-text border-0" type="button" title="Buscar">
+									<i class="bi bi-search px-1" aria-hidden="true"></i>
+								</button>
+							</div>
+						</form>
+						<ul class="navbar-nav d-flex justify-content-betweens">
+							<li class="nav-item dropdown">
+								<a href="#" class="nav-link dropdown p-3" role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false" title="Listar">
+									<span class="fs-3" aria-label="Listar">
+										<i class="bi bi-list-ul"></i>
+									</span>
+								</a>
+								<ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+									<li><a class="dropdown-item" href="listar-usuario.html">Listar usuários</a></li>
+									<li><a class="dropdown-item" href="listar-categoria.html">Listar categorias</a></li>
+								</ul>
+							</li>
+							<li class="nav-item" onclick="efetuarLogout(event)">
+								<a href="#"  class="nav-link p-3" title="Sair">
+									<span class="fs-3" aria-label="Sair">
+										<i class="bi bi-box-arrow-right"></i>
+									</span>
+								</a>
+							</li>
+							<li class="pt-4 px-2" onclick="openPage('Profile')" title="Perfil">
+								<a href="#" class="d-flex justify-content-center" aria-label="Perfil">
+									<img class="rounded-circle" src="imagens/user.png" widt="30" height="30" alt="">
+								</a>
+							</li>
+						</ul>
+					</div>		
+				</nav>
+			</header>
+			<!--MAIN-->
+			<main class="d-none d-md-block container" style="padding-top: 4.2rem; padding-bottom: 4rem;">
+				<!--O conteúdo do usuário parecerá aqui-->
+			</main>
+		</div>
+		<!--footer class="container-fluid fixed-bottom bg-white">
+			<p class="fixed-bottom text-center">&copy; Blueedr – 2022</p>
+		</footer-->
+
+		<!--LAYOUT MOB-->
+		<!--Page Home-->	
+		<div class="page" id="HomeM">
+			<!--HEADER-->
+			<header class="d-md-none fixed-top bg-white border-bottom">
+				<nav class="navbar navbar-expand navbar-nav flex-row ml-md-auto" style="height: 4rem;">
+					<div class="container-fluid px-0">
+						<ul class="navbar-nav d-flex justify-content-between">
+							<li class="nav-item">
+								<a href="/" class="d-block" title="Logo Blueedr">
+									<img src="logo/Blueedr-logo (1).png" class="" alt="Logo" width="100%" height="40">
+								</a>
+							</li>
+						</ul>
+						<ul class="navbar-nav d-flex justify-content-between">							
+							<li class="nav-item" onclick="openPage('Notification')">
+								<a href="#" class="nav-link p-3 position-relative" title="Notificação">
+									<span class="fs-4" aria-label="Notificação">
+										<i class="bi bi-bell"></i>
+									</span>
+									<span class="position-absolute top-20 start-70 transalate-middle p-1 bg-danger border border-primary rounded-circle"></span>
+								</a>
+							</li>
+							<li class="nav-item" onclick="openPage('Config')">
+								<a href="#" class="nav-link p-3" title="Configuração">
+									<span class="fs-4" aria-label="Configuração">
+										<i class="bi bi-gear"></i>
+									</span>
+								</a>
+							</li>
+						</ul>
+					</div>
+				</nav>
+			</header>
+			<!--MAIN-->
+			<main class="d-md-none" style="padding-top: 4.2rem; padding-bottom: 4rem;">
+				<!--O conteúdo do usuário parecerá aqui-->
+			</main>
+		</div>
+			<!--Page Search-->	
+			<div class="page" id="Search" style="display: none;">
+				<div class="container-fluid">
+					<form class="form-inline md-form form-sm p-2">
+						<div class="input-group">
+							<input class="form-control form-control-sm mr-3 w-75" type="text" placeholder="Buscar" aria-label="Buscar">
+							<button calss="input-group-text border-0" type="button" title="Buscar">
+								<i class="bi bi-search px-1" aria-hidden="true"></i>
+							</button>
+						</div>
+					</form>
+				</div>
+				<section class="container">
+				</section>
+			</div>
+			<!--div class="page" id="Post" style="display: none;">
+				<h2>Plus</h2>
+			</div-->
+			<!--Page Chat-->	
+			<div class="page" id="Chat" style="display: none;">
+				<div class="d-none d-md-block fixed-top bg-white border-bottom p-2" style="height: 3.3rem;">
+					<div class="d-flex justify-content-between">
+						<a href="#" class="h4 mt-1 mb-0" onclick="openPage('Home', 'HomeM')" title="Voltar">
+							<i class="bi bi-arrow-left"></i>
+						</a>
+						<span class="h5 mt-1 mb-0">Chat</span>
+						<a href="#" class="h4 mt-1 mb-0" title="Sobre">
+							<i class="bi bi-question-circle"></i>
+						</a>
+					</div>
+				</div>
+				<div class="container-fluid pt-33">
+					<form class="form-inline md-form form-sm p-2">
+					  <div class="input-group">
+						<input class="form-control form-control-sm mr-3 w-75" type="text" placeholder="Buscar" aria-label="Buscar">
+						<button calss="input-group-text border-0" type="button" title="Buscar">
+						  <i class="bi bi-search px-1" aria-hidden="true"></i>
+						</button>
+					  </div>
+					</form>					
+				</div>		  
+			</div>	
+			<!--Page Perfil-->	
+			<div class="page" id="Profile" style="display: none;">
+				<div class="d-none d-md-block fixed-top bg-white border-bottom p-2" style="height: 3.3rem;">
+					<div class="d-flex justify-content-between">
+						<a href="#" class="h4 mt-1 mb-0" onclick="openPage('Home')" title="Voltar">
+							<i class="bi bi-arrow-left"></i>
+						</a>
+						<span class="h5 mt-1 mb-0">Perfil</span>
+						<a href="#" class="h4 mt-1 mb-0" title="Sobre">
+							<i class="bi bi-question-circle"></i>
+						</a>
+					</div>
+				</div>
+				<div class="container-fluid pt-33">
+					<div class="pt-2">
+						<div class="fundo">
+							<div class="avatar">
+								<img class="rounded" src="imagens/user.png" alt="Logo" width="100%">
+							</div>
+						</div>
+						<div class="text-end p-2">
+							<span class="me-1">60 Publicações</span>
+							<span class="">245 Amigos</span>						
+						</div>
+						<div class="row pt-4">
+							<div class="">
+								<a href="#" class="w-100 btn bg-eee mb-1">
+									<span class="">Editar perfil</span>
+								</a>
+							</div>
+							<div class="d-flex">
+								<a href="#" class="w-100 btn bg-eee me-1">
+									<span class="">Postar</span>
+								</a>
+								<a href="#" class="w-100 btn bg-eee">
+									<span class="">Ver amigos</span>
+								</a>
+							</div>
+						</div>
+					</div>
+					<div class="row pt-4">
+						<div class="border-bottom text-center w-100 mb-1">
+							<a href="#" class="">
+								<i class="bi bi-grid"></i>
+							</a>				
+						</div>
+						<div class="container">
+							<div id="skin" class="row item p-0">
+								<div class="col w-100 p-0">
+									imagem 1
+								</div>
+								<div class="col w-100 p-0">
+									imagem 2
+								</div>
+								<div class="col w-100 p-0">
+									<img class="w-100" src="logo/Logo-blueedr (8).png">
+								</div>							
+							</div>
+							<div id="video" class="row item" style="display: none;">
+								<span>Videos</span>
+							</div>
+						 </div>
+					</div>				
+				</div>				
+			</div>
+			<!--page Friend-->
+			<div class="page" id="Friend" style="display: none;">
+				<div class="d-sm-none d-md-block fixed-top bg-white border-bottom p-2" style="height: 3.3rem;">
+					<div class="d-flex justify-content-between">
+						<a href="#" class="h4 mt-1 mb-0" onclick="openPage('Home')" title="Voltar">
+							<i class="bi bi-arrow-left"></i>
+						</a>
+						<span class="h5 mt-1 mb-0">Amigos</span>
+						<a href="#" class="h4 mt-1 mb-0" title="Sobre">
+							<i class="bi bi-question-circle"></i>
+						</a>
+					</div>	
+				</div>
+				<div class="container-fluid pt-33">
+					<form class="form-inline md-form form-sm p-2">
+					  <div class="input-group">
+						<input class="form-control form-control-sm mr-3 w-75" type="text" placeholder="Buscar" aria-label="Buscar">
+						<button calss="input-group-text border-0" type="button" title="Buscar">
+						  <i class="bi bi-search px-1" aria-hidden="true"></i>
+						</button>
+					  </div>
+					</form>					
+				</div>
+				<div class="container">
+					<ul class="list-group list-group-flush border-top border-bottom">
+							<li class="list-group-item d-flex justify-content-between p-0">
+						<div class="py-1">
+						  <img src="imagens/user.png" class="rounded-circle" width="40" height="40" alt="Imagem">
+						  <label class="fs-5 py-2">Caprio</label>
+						</div>
+						<div class="py-3">
+						  <button type="button" class="btn btn-primary btn-sm">Aceitar</button>
+						  <button type="button" class="btn btn-secondary btn-sm">Remover</button>
+						</div>
+							</li>						
+							<li class="list-group-item d-flex justify-content-between p-0">
+						<div class="py-1">
+						  <img src="imagens/user.png" class="rounded-circle" width="40" height="40" alt="Imagem">
+						  <label class="fs-5 py-2">Caprio</label>
+						</div>
+						<div class="py-3">
+						  <button type="button" class="btn btn-primary btn-sm">Aceitar</button>
+						  <button type="button" class="btn btn-secondary btn-sm">Remover</button>
+						</div>
+							</li>		  
+							<li class="list-group-item d-flex justify-content-between p-0">
+						<div class="py-1">
+						  <img src="imagens/user.png" class="rounded-circle" width="40" height="40" alt="Imagem">
+						  <label class="fs-5 py-2">Caprio</label>
+						</div>
+						<div class="py-3">
+						  <button type="button" class="btn btn-primary btn-sm">Aceitar</button>
+						  <button type="button" class="btn btn-secondary btn-sm">Remover</button>
+						</div>
+							</li>			  
+							<li class="list-group-item d-flex justify-content-between p-0">
+						<div class="py-1">
+						  <img src="imagens/user.png" class="rounded-circle" width="40" height="40" alt="Imagem">
+						  <label class="fs-5 py-2">Caprio</label>
+						</div>
+						<div class="py-3">
+						  <button type="button" class="btn btn-primary btn-sm">Aceitar</button>
+						  <button type="button" class="btn btn-secondary btn-sm">Remover</button>
+						</div>
+						</li>		  
+							<li class="list-group-item d-flex justify-content-between p-0">
+						<div class="py-1">
+						  <img src="imagens/user.png" class="rounded-circle" width="40" height="40" alt="Imagem">
+						  <label class="fs-5 py-2">Caprio</label>
+						</div>
+						<div class="py-3">
+						  <button type="button" class="btn btn-primary btn-sm">Aceitar</button>
+						  <button type="button" class="btn btn-secondary btn-sm">Remover</button>
+						</div>
+					  </li>			  
+							<li class="list-group-item d-flex justify-content-between p-0">
+						<div class="py-1">
+						  <img src="imagens/user.png" class="rounded-circle" width="40" height="40" alt="Imagem">
+						  <label class="fs-5 py-2">Caprio</label>
+						</div>
+						<div class="py-3">
+						  <button type="button" class="btn btn-primary btn-sm">Aceitar</button>
+						  <button type="button" class="btn btn-secondary btn-sm">Remover</button>
+						</div>
+					  </li>			  
+							<li class="list-group-item d-flex justify-content-between p-0">
+						<div class="py-1">
+						  <img src="imagens/user.png" class="rounded-circle" width="40" height="40" alt="Imagem">
+						  <label class="fs-5 py-2">Caprio</label>
+						</div>
+						<div class="py-3">
+						  <button type="button" class="btn btn-primary btn-sm">Aceitar</button>
+						  <button type="button" class="btn btn-secondary btn-sm">Remover</button>
+						</div>
+					  </li>
+							<li class="list-group-item d-flex justify-content-between p-0">
+						<div class="py-1">
+						  <img src="imagens/user.png" class="rounded-circle" width="40" height="40" alt="Imagem">
+						  <label class="fs-5 py-2">Caprio</label>
+						</div>
+						<div class="py-3">
+						  <button type="button" class="btn btn-primary btn-sm">Aceitar</button>
+						  <button type="button" class="btn btn-secondary btn-sm">Remover</button>
+						</div>
+					  </li>
+					</ul>
+				</div>
+			</div>
+			<!--Page Notif-->
+			<div class="page" id="Notification" style="display: none;">
+				<div class="fixed-top bg-white border-bottom p-2" style="height: 3.3rem;">
+					<div class="d-flex justify-content-between">
+						<a href="#" class="d-none d-md-block h4 mt-1 mb-0" onclick="openPage('Home')" title="Voltar">
+							<i class="bi bi-arrow-left"></i>
+						</a>
+						<a href="#" class="d-md-none h4 mt-1 mb-0" onclick="openPage('HomeM')" title="Voltar">
+							<i class="bi bi-arrow-left"></i>
+						</a>
+						<span class="h5 mt-1 mb-0">Notificações</span>
+						<a href="#" class="h4 mt-1 mb-0" title="Sobre">
+							<i class="bi bi-question-circle"></i>
+						</a>
+					</div>
+					<div class="container-fluid pt-33">
+					</div>
+				</div>
+			</div>
+			<!--Page Config-->
+			<div class="page" id="Config" style="display: none;">
+				<div class="fixed-top bg-white border-bottom p-2" style="height: 3.3rem;">
+					<div class="d-flex justify-content-between">
+						<a href="#" class="d-none d-md-block h4 mt-1 mb-0" onclick="openPage('Home')" title="Voltar">
+							<i class="bi bi-arrow-left"></i>
+						</a>
+						<a href="#" class="d-md-none h4 mt-1 mb-0" onclick="openPage('HomeM')" title="Voltar">
+							<i class="bi bi-arrow-left"></i>
+						</a>
+						<span class="h4 mt-1 mb-0">Configurações</span>
+						<a href="#" class="h4 mt-1 mb-0" title="Sobre">
+							<i class="bi bi-question-circle"></i>
+						</a>
+					</div>					
+				</div>
+			</div>
+			<!--FOOTER-->
+			<footer class="d-md-none fixed-bottom bg-white border-top">
+				<nav class="navbar navbar-expand row ml-md-auto px-4" style="height: 4rem;">
+					<ul class="navbar-nav d-flex justify-content-between p-0">
+						<li class="nav-item" onclick="openPage('HomeM')">
+							<a href="#" class="nav-link p-3" title="Home">
+								<span class="fs-2" aria-label="Home">
+									<i class="bi bi-house"></i>
+								</span>
+							</a>
+						</li>
+						<li class="nav-item" onclick="openPage('Search')">
+							<a href="#" class="nav-link p-3" title="Buscar">
+								<span class="fs-2" aria-label="Buscar">
+									<i class="bi bi-search"></i>
+								</span>
+							</a>
+						</li>
+						<li class="nav-item">
+							<!--a href="#" class="nav-link p-3" title="Postar"-->
+							<a href="cadastrar-postagem.html" class="nav-link p-3" title="Postar">
+								<span class="fs-2" aria-label="Postar">
+									<i class="bi bi-plus-circle"></i>
+								</span>
+							</a>
+						</li>
+						<li class="nav-item" onclick="openPage('Chat')">
+							<a href="#" class="nav-link p-3" title="Chat">
+								<span class="fs-2" aria-label="Chat">
+									<i class="bi bi-chat"></i>
+								</span>
+							</a>
+						</li>
+						<li class="nav-item" onclick="openPage('Profile')">
+							<a href="#" class="nav-link p-3" title="Perfil">
+								<span class="fs-2" aria-label="Perfil">
+									<i class="bi bi-person"></i>
+								</span>
+							</a>
+						</li>
+					</ul>
+				</nav>
+			</footer>
+		<!--SCRIPT icons-likes-->
+		<script src="js/icons-likes.js"></script>
+		<script>
+			function efetuarLogout(event) {
+				usuarioLogado = null;
+				localStorage.removeItem("usuarioLogado");
+				location.href = 'index.html';
+				event.preventDefault();
+			}
+
+			function exibirPostagem( postagem ) {
+
+              $("main").append(
+				'<div class="border-bottom pb-3" id="postagem_' + postagem.id + '">' +
+						'<div class="d-flex justify-content-between p-1 bg-white">' +
+							'<div class="">' +
+								'<img class="img-user rounded-circle" src="imagens/user.png" alt="">' +
+								'<span class="px-1">' + postagem.usuario.nome + '</span>' +
+							'</div>' +
+							'<div class="">' +
+								'<a href="#" class="dropdown" role="button" id="dropdownMenuOpcao" data-bs-toggle="dropdown" title="Opções">' +
+									'<span class="fs-5" aria-label="Opções">' +
+										'<i class="bi bi-three-dots-vertical"></i>' +
+									'</span>' +
+								'</a>' +
+								'<ul class="dropdown-menu" aria-labelledby="dropdownMenuOpcao">' +
+									'<li><a class="dropdown-item" href="">Salvar</a></li>' +
+									'<li><a class="dropdown-item" href="">Denunciar</a></li>' +
+									'<li><a class="dropdown-item" href="">Compartilhar</a></li>' +
+								'</ul>' +
+							'</div>' +
+						'</div>' +
+						'<div class="div-img">' +
+						'</div>' +
+						'<div class="px-2">' +
+							postagem.descricao +
+						'</div>' +
+						'<div class="d-flex px-1">' +
+							'<button class="like px-1" type="button" title="Like">' +
+								'<span class="fs-3" aria-label="Like">' +
+									'<i class="bi bi-emoji-smile" onclick="like(this)"></i>' +
+								'</span>' +
+							'</button>' +
+							'<button class="dislike px-1" type="button" title="Dislike">' +
+								'<span class="fs-3" aria-label="Dislike">' +
+									'<i class="bi bi-emoji-frown" onclick="dislike(this)"></i>' +
+								'</span>' +
+							'</button>' +
+							'<button class="happy px-1" type="button" title="Rindo">' +
+								'<span class="fs-3" aria-label="Rindo">' +
+									'<i class="bi bi-emoji-laughing" onclick="happy(this)"></i>' +
+								'</span>' +
+							'</button>' +
+							'<button class="angry px-1" type="button" title="Bravo">' +
+								'<span class="fs-3" aria-label="Bravo">' +
+									'<i class="bi bi-emoji-angry" onclick="angry(this)"></i>' +
+								'</span>' +
+							'</button>' +
+							'<button class="heart px-1" type="button" title="Amei">' +
+								'<span class="fs-3" aria-label="Amei">' +
+									'<i class="bi bi-emoji-heart-eyes" onclick="heart(this)"></i>' +
+								'</span>' +
+							'</button>' +
+						'</div>' +
+					'</div>'
+			  );
+
+			  $("section").append(
+				'<div class="row p-0">' +
+					'<div class="col p-0" id="postagem_' + postagem.id + '">' +
+						'<div class="div-img">' +					
+						'</div>' +
+					'</div>' +
+					'<div class="col p-0" id="postagem_' + postagem.id + '">' +
+						'<div class="div-img">' +	
+						'</div>' +
+					'</div>' +
+					'<div class="col p-0" id="postagem_' + postagem.id + '">' +
+						'<div class="div-img">' +					
+						'</div>' +
+					'</div>' +
+				'</div>'
+			  );
+
+			}
+
+			$.get(
+				"http://localhost:8080/blueedr-web-api/postagens",
+				function (result) {
+					console.log(result);
+
+					for (var i = 0; i < result.length; i++) {
+						exibirPostagem( result[i] );
+
+						$.get(
+				          "http://localhost:8080/blueedr-web-api/elementos-da-postagem/postagem/" + result[i].id,
+				          function (elementos) {
+ 					        console.log(elementos);
+
+					        for (var j = 0; j < elementos.length; j++) {
+							   $("#postagem_" + elementos[j].postagem_id + " .div-img").append("<img src='" + elementos[j].informacao + "' class='img'>");
+   					        }
+				        }
+			        );
+
+					}
+				}
+			);
+		</script>
+
+	</body>
+</html>
